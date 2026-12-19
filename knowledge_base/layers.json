@@ -1,0 +1,67 @@
+
+[
+    {
+        "layerId": 71,
+        "name": "Civic Amenities",
+        "description": "Educational institutions and civic facilities in Hassan.",
+        "keywords": [
+            "civic amenities",
+            "civic",
+            "amenities",
+            "school",
+            "college",
+            "education",
+            "educational institution",
+            "student",
+            "study",
+            "learning",
+            "primary school",
+            "avk college"
+        ]
+    },
+    {
+        "layerId": 80,
+        "name": "Parks and Recreation",
+        "description": "Parks and recreational locations in Hassan.",
+        "keywords": [
+            "park",
+            "garden",
+            "recreation",
+            "playground",
+            "outdoor activity",
+            "green space",
+            "leisure",
+            "relaxation"
+        ]
+    },
+    {
+        "layerId": 84,
+        "name": "Religious Sites",
+        "description": "Religious landmarks and places of worship in Hassan.",
+        "keywords": [
+            "religious site",
+            "religious",
+            "temple",
+            "mosque",
+            "church",
+            "worship",
+            "prayer",
+            "spiritual",
+            "holy place"
+        ]
+    },
+    {
+        "layerId": 85,
+        "name": "Roads and Streets",
+        "description": "Roads and street networks in Hassan.",
+        "keywords": [
+            "road",
+            "street",
+            "highway",
+            "transport",
+            "route",
+            "road network",
+            "lane"
+        ]
+    }
+]

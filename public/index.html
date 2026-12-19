@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link href="css/vendor/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://js.arcgis.com/4.27/esri/themes/light/main.css">
+
+    <link href="css/site2.css"
+          rel="stylesheet">
+
+    <title>Hassan GeoAI Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <div id="app">
+
+        <div class="resizable-x" id="mainMapWrapper">
+
+
+            <!-- MAIN MAP -->
+
+            <div class="mapBlock" id="mapPanel">
+
+
+                <!-- SIDEBAR NAVIGATION -->
+
+                <nav id="ID_Menu_Toggle_Nav"
+                     class="sidebar close">
+
+                    <header>
+
+                        <button
+                            type="button"
+                            id="ID_Menu_Toggle_span"
+                            class="cb-hamburger toggle"
+                            aria-label="Toggle menu"
+                            aria-expanded="false">
+                        </button>
+
+                    </header>
+
+
+                    <div class="menu-bar">
+
+                        <div class="menu">
+
+                            <ul class="menu-links">
+
+
+                                <!-- GIS LAYERS -->
+
+                                <li class="nav-link"
+                                    id="Search_Zone_Div">
+
+                                    <a href="javascript:;" id="zone">
+
+                                        <span class="cb-zone icon"></span>
+
+                                        <span class="text nav-text">
+                                            GIS Layers
+                                        </span>
+
+                                    </a>
+
+                                </li>
+
+
+                                <li class="seperator"></li>
+
+
+                                <!-- CLEAR MAP -->
+
+                                <li class="nav-link"
+                                    id="Clear_Map_Div">
+
+                                    <a href="javascript:;"
+                                       id="Clear_Map_Div_Button">
+
+                                        <span class="cb-clear icon"></span>
+
+                                        <span class="text nav-text">
+                                            Clear Map
+                                        </span>
+
+                                    </a>
+
+                                </li>
+
+
+                                <!-- REFRESH MAP -->
+
+                                <li class="nav-link"
+                                    id="Refresh_Div">
+
+                                    <a href="javascript:;"
+                                       id="Refresh_Div_Button">
+
+                                        <span class="cb-refresh icon"></span>
+
+                                        <span class="text nav-text">
+                                            Refresh
+                                        </span>
+
+                                    </a>
+
+                                </li>
+
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </nav>
+
+
+                <!-- MIT MANIPAL LOGO -->
+
+                <div id="ID_site-logo" class="site-logo">
+
+                    <div class="logoWrapper">
+
+                        <span class="brand-mark">
+
+                            <img
+                                src="images/mit-logo.png"
+                                alt="Manipal Institute of Technology, Manipal"
+                                class="mit-logo">
+
+                        </span>
+
+                        <div class="seperator"></div>
+
+                        <div class="siteTitle">
+                            Hassan GeoAI Assistant
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GIS LAYER DROPDOWN -->
+
+                <div id="Zone_Combo_Div" class="arrow_box">
+
+                    <div class="search-wrapper">
+
+                        <label
+                            for="zoneSelect"
+                            class="form-label"
+                            id="Zone_label">
+
+                            GIS Layer
+
+                        </label>
+
+
+                        <select id="zoneSelect"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select Layer --
+                            </option>
+
+                            <option value="71">
+                                Civic Amenities
+                            </option>
+
+                            <option value="80">
+                                Parks and Recreation
+                            </option>
+
+                            <option value="84">
+                                Religious Sites
+                            </option>
+
+                            <option value="85">
+                                Roads and Streets
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ARCGIS MAP -->
+
+                <div id="viewDiv"
+                     aria-label="Hassan GIS map">
+                </div>
+
+
+                <!-- MAP STATUS -->
+
+                <div id="map-status"
+                     role="status"
+                     hidden>
+                </div>
+
+
+            </div>
+
+
+            <!-- CHATBOT PANEL -->
+
+            <div class="chat-container">
+
+
+                <!-- CHATBOT HEADER -->
+
+                <div class="chat-header">
+
+                    Hassan GeoAI Assistant
+
+                </div>
+
+
+                <!-- CHAT MESSAGES -->
+
+                <div id="chat-messages"
+                     role="log"
+                     aria-live="polite">
+
+                    <p class="bot-message">
+
+                        Hello! Ask me a Hassan GIS question.
+
+                    </p>
+
+                </div>
+
+
+                <!-- CHAT INPUT -->
+
+                <div class="chat-input-area">
+
+                    <input
+                        type="text"
+                        id="user-input"
+                        aria-label="GIS question"
+                        placeholder="Ask your GIS question...">
+
+                    <button id="send-button">
+
+                        Send
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="https://js.arcgis.com/4.27/"></script>
+
+    <script src="map.js"></script>
+
+    <script src="chatbot.js"></script>
+
+    <script src="frontend.js"></script>
+
+
+</body>
+
+</html>

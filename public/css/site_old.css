@@ -1,0 +1,754 @@
+@font-face {
+    font-family: "Lusail+";
+    src: url(../fonts/lusail+/light.otf) format("opentype"), url(../fonts/lusail+/light.ttf) format("truetype"), url(../fonts/lusail+/light.woff) format("woff"), url(../fonts/lusail+/light.woff2) format("woff2");
+    font-weight: 300;
+    font-style: normal
+}
+
+@font-face {
+    font-family: "Lusail+";
+    src: url(../fonts/lusail+/regular.otf) format("opentype"), url(../fonts/lusail+/regular.ttf) format("truetype"), url(../fonts/lusail+/regular.woff) format("woff"), url(../fonts/lusail+/regular.woff2) format("woff2");
+    font-weight: 400;
+    font-style: normal
+}
+
+@font-face {
+    font-family: "Lusail+";
+    src: url(../fonts/lusail+/medium.otf) format("opentype"), url(../fonts/lusail+/medium.ttf) format("truetype"), url(../fonts/lusail+/medium.woff) format("woff"), url(../fonts/lusail+/medium.woff2) format("woff2");
+    font-weight: 500;
+    font-style: normal
+}
+
+@font-face {
+    font-family: "Lusail+";
+    src: url(../fonts/lusail+/bold.otf) format("opentype"), url(../fonts/lusail+/bold.ttf) format("truetype"), url(../fonts/lusail+/bold.woff) format("woff"), url(../fonts/lusail+/bold.woff2) format("woff2");
+    font-weight: 700;
+    font-style: normal
+}
+
+@font-face {
+    font-family: "Lusail+";
+    src: url(../fonts/lusail+/black.otf) format("opentype"), url(../fonts/lusail+/black.ttf) format("truetype"), url(../fonts/lusail+/black.woff) format("woff"), url(../fonts/lusail+/black.woff2) format("woff2");
+    font-weight: 900;
+    font-style: normal
+}
+
+
+:root {
+    --body-color: #EFF2F4;
+    --skyline-color: #0D4261;
+    --aladaam-color: #8A1538;
+    --skyline-color-light: #DAE3F0;
+    --skyline-widget-color: #DFEAF0;
+    --toggle-color: #ddd;
+    --white-color: #fff;
+    --tran-02: all 0.2s ease;
+    --tran-03: all 0.3s ease;
+    --tran-05: all 0.5s ease;
+}
+
+*,
+*::before,
+*::after {
+    -webkit-box-sizing: inherit;
+    -moz-box-sizing: inherit;
+    box-sizing: inherit;
+    font-family: "Lusail+", sans-serif !important;
+}
+
+html,
+body {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--body-color);
+    transition: var(--tran-05);
+    font-family: "Lusail+", sans-serif !important;
+    position: relative;
+    font-weight: 300;
+}
+
+p {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    margin-bottom: 12px;
+    color: #374151;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-weight: 500;
+    color: #030712;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 2vw, 2.5rem);
+}
+
+a {
+    text-decoration: none !important
+}
+
+    a:visited {
+        color: inherit
+    }
+
+label {
+    transition: none
+}
+
+
+::selection {
+    background-color: var(--aladaam-color);
+    color: #fff;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 225px;
+    padding: 1.25rem;
+    background: var(--skyline-color);
+    transition: var(--tran-05);
+    z-index: 100;
+}
+
+    .sidebar.close {
+        width: 88px;
+    }
+
+ul.menu-links {
+    padding: 0;
+}
+
+.sidebar li {
+    height: 50px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+    .sidebar li.seperator {
+        height: 1px;
+        background: rgba(255, 255, 255, .35);
+    }
+
+.sidebar header .image,
+.sidebar .icon {
+    min-width: 48px;
+    border-radius: 6px;
+}
+
+.sidebar .icon {
+    min-width: 48px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-repeat: no-repeat;
+    background-position: 50%;
+}
+
+.cb-merge {
+    background-image: url(../images/mergeNcut-alt.svg);
+}
+
+.cb-updateAttribute {
+    background-image: url(../images/updateAttributes-alt.svg);
+}
+
+.cb-widgetEditor {
+    background-image: url(../images/widgetEditor-alt.svg);
+}
+
+.cb-zone {
+    background-image: url(../images/zone-alt.svg);
+}
+
+.cb-mapPreview {
+    background-image: url(../images/mapPreview-alt.svg);
+}
+
+.cb-info {
+    background-image: url(../images/info-alt.svg);
+}
+
+.cb-clear {
+    background-image: url(../images/clear-alt.svg);
+}
+
+.cb-refresh {
+    background-image: url(../images/refresh-alt.svg);
+}
+
+.sidebar .text,
+.sidebar .icon {
+    color: var(--white-color);
+    transition: var(--tran-03);
+}
+
+.sidebar .text {
+    font-size: clamp(1.125rem, .677085vw, 1.25rem);
+    white-space: nowrap;
+    opacity: 1;
+}
+
+.sidebar.close .text {
+    opacity: 0;
+}
+
+.sidebar header {
+    position: relative;
+    display: flex;
+    justify-content: end;
+    margin-top: 1rem;
+}
+
+.sidebar.close header {
+    justify-content: center;
+}
+
+.sidebar header .image-text {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar header .logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.sidebar header .image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .sidebar header .image img {
+        width: 40px;
+        border-radius: 6px;
+    }
+
+.sidebar header .toggle {
+    height: 25px;
+    width: 25px;
+    background: url(../images/menuClose-alt.svg);
+    display: flex;
+    cursor: pointer;
+    transition: var(--tran-05);
+}
+
+.sidebar.close .toggle {
+    transform: translateY(-50%) rotate(0deg);
+    background: url(../images/menuOpen-alt.svg);
+}
+
+.sidebar .menu {
+    margin-top: 1.25rem;
+}
+
+.sidebar li a {
+    list-style: none;
+    height: 100%;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: var(--tran-03);
+}
+
+    .sidebar li a:hover,
+    .sidebar li a.active {
+        background-color: var(--skyline-color-light);
+    }
+
+        .sidebar li a:hover .text,
+        .sidebar li a.active .text {
+            color: var(--skyline-color);
+        }
+
+        .sidebar li a:hover .cb-merge,
+        .sidebar li a.active .cb-merge {
+            background-image: url(../images/mergeNcut.svg);
+        }
+
+        .sidebar li a:hover .cb-updateAttribute,
+        .sidebar li a.active .cb-updateAttribute {
+            background-image: url(../images/updateAttributes.svg);
+        }
+
+        .sidebar li a:hover .cb-widgetEditor,
+        .sidebar li a.active .cb-widgetEditor {
+            background-image: url(../images/widgetEditor.svg);
+        }
+
+        .sidebar li a:hover .cb-zone,
+        .sidebar li a.active .cb-zone {
+            background-image: url(../images/zone.svg);
+        }
+
+        .sidebar li a:hover .cb-mapPreview,
+        .sidebar li a.active .cb-mapPreview {
+            background-image: url(../images/mapPreview.svg);
+        }
+
+        .sidebar li a:hover .cb-info,
+        .sidebar li a:active .cb-info {
+            background-image: url(../images/info.svg);
+        }
+
+        .sidebar li a:hover .cb-clear,
+        .sidebar li a:active .cb-clear {
+            background-image: url(../images/clear.svg);
+        }
+
+        .sidebar li a:hover .cb-refresh,
+        .sidebar li a.active .cb-refresh {
+            background-image: url(../images/refresh.svg);
+        }
+
+.sidebar .menu-bar {
+    height: calc(100% - 55px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: scroll;
+}
+
+.menu-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.site-logo {
+    position: fixed;
+    top: .75rem;
+    left: 100px;
+}
+
+.logoWrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #fff;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.site-logo .seperator {
+    width: 2px;
+    background: var(--aladaam-color);
+    height: 30px;
+}
+
+.siteTitle {
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+}
+
+/*Resizable block*/
+#app {
+    width: 100%;
+    height: 100%;
+}
+
+.resizable-x,
+.resizable-y {
+    display: flex;
+    overflow: hidden;
+}
+
+.resizable-x {
+    height: 100%;
+}
+
+.resizable-y {
+    flex-direction: column;
+}
+
+.resizer-x,
+.resizer-y {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    padding: 4px;
+}
+
+.resizer-x {
+    z-index: 2;
+    cursor: col-resize;
+}
+
+    .resizer-x::before,
+    .resizer-x::after {
+        content: "";
+        width: 2px;
+        height: 16px;
+        margin: 2px;
+        background: lightgray;
+    }
+
+.resizer-y {
+    z-index: 1;
+    cursor: row-resize;
+    flex-direction: column;
+}
+
+    .resizer-y::before,
+    .resizer-y::after {
+        content: "";
+        width: 16px;
+        height: 2px;
+        margin: 2px;
+        background: lightgray;
+    }
+
+.mapBlock,
+.mapPreview {
+    overflow: hidden;
+}
+
+.mapBlock {
+    background: var(--body-color);
+}
+
+.mapPreview {
+    background: var(--body-color);
+}
+
+.esri-ui-top-left.esri-ui-corner {
+    right: 0;
+    left: auto;
+}
+
+#Zone_Combo_Div {
+    position: fixed;
+    top: 50%;
+    left: -160px;
+    width: 150px;
+    transition: all .5s ease;
+    z-index: 1000;
+    background: var(--skyline-widget-color);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 0 1rem 1rem 0;
+}
+
+    #Zone_Combo_Div.active {
+        transform: translateX(0);
+    }
+
+    #Zone_Combo_Div .form-label {
+        margin-bottom: 0;
+        margin-left: 5px;
+    }
+
+    #Zone_Combo_Div .form-select {
+        border-radius: 12px;
+        border-color: #DAE3F0;
+        font-size: 16px;
+        font-weight: 300;
+        padding: 8px 12px;
+    }
+
+
+    #Zone_Combo_Div:after {
+        right: 100%;
+        top: 50%;
+        border: solid transparent;
+        content: "";
+        height: 0;
+        width: 0;
+        position: absolute;
+        pointer-events: none;
+        border-color: rgba(223, 234, 240, 0);
+        border-right-color: #DFEAF0;
+        border-width: 11px;
+        margin-top: -11px;
+    }
+
+.esri-view {
+    position: relative;
+}
+
+    .esri-view .esri-view-user-storage {
+        position: absolute;
+        top: .8rem;
+        right: 3.5rem;
+    }
+
+.widget-wrapper {
+    min-height: 200px;
+    background: #f8f8f8;
+    width: 300px;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    max-height:100%;
+    overflow-y:auto
+}
+
+#mapPreviewWrapper .esri-view-user-storage {
+    display: none;
+}
+
+.widget-wrapper h3{
+    margin-bottom: 1.5rem;
+    font-size:1.5rem
+}
+
+.esri-widget--button {
+    width: 100% !important;
+    height: auto !important;
+    background: transparent !important;
+    flex-direction: column;
+}
+
+.my-button {
+    width: 100%;
+    background-color: #8a1538;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    height: 100%;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+}
+
+    .my-button:hover {
+        text-decoration: none;
+        background-color: #fff;
+        color: #8a1538;
+    }
+
+#line-button_Sketch {
+    cursor: default;
+    padding: 1rem 0;
+}
+
+.info-button {
+    font-family: "Lusail+", sans-serif !important;
+    font-size: 16px;
+    padding: .5rem .5rem;
+    color: #513c00 !important;
+    display: flex;
+    gap: .2rem;
+    align-items: center;
+    justify-content: center;
+    background: #fff3cd;
+    border-radius: .5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ffe69c;
+    flex-direction: column;
+    cursor:default !important;
+}
+[class^=esri-icon-], [class*=\ esri-icon-] {
+    font-family: "Lusail+", sans-serif !important;
+}
+
+.info-button .esri-icon-polyline {
+    display: flex;
+    gap: .2rem
+}
+
+.draw-line .esri-responsive-toolbar__pad calcite-action-group:first-child {
+    display: none;
+}
+
+.draw-line .esri-sketch-pad{
+    justify-content:center
+}
+
+.my-button-alt {
+    width: 100%;
+    background-color: #A29475;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    height: 100%;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+}
+
+    .my-button-alt:hover {
+        text-decoration: none;
+        background-color: #fff;
+        color: #3C321B;
+    }
+
+#MergeBlocks_button_Div, #line-button_Sketch {
+    background: #e8e8e8 !important;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+button.toggle {
+    display: none !important;
+}
+
+.esri-feature-form__group--sequential{
+    border:none
+}
+
+.esri-feature-form__form-header{
+    margin-bottom: 0;
+}
+
+textarea, input {
+    border-radius: 1rem !important;
+    border: 1px solid #ddd !important;
+}
+
+.widget-wrapper h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem
+}
+
+textarea, input {
+    border-color: #555;
+    font-family: "Lusail+", sans-serif !important;
+    border-radius:1rem;
+
+}
+
+h2.esri-widget__heading.esri-features__heading {
+    font-size: 1.5rem;
+}
+
+.esri-widget__table tr td, .esri-widget__table tr th {
+    font-size: 16px;
+}
+
+.widget-wrapper .esri-feature-form {
+    padding: 0;
+}
+
+.btn-grp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.my-button-outline {
+    width: 100%;
+    background-color: #fff;
+    border: none;
+    color: #3C321B;
+    border-radius: 5px;
+    height: 100%;
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    border: 1px solid #fff
+}
+
+    .my-button-outline:hover {
+        text-decoration: none;
+        background-color: rgba(255, 255, 255, .5);
+        color: #3C321B;
+        border-color: rgba(0, 0, 0, .2);
+    }
+#line-draw-wrapper {
+    text-align: center;
+}
+
+   /* #line-draw-wrapper .my-button-outline {
+        width: 100px;
+        text-align: center;
+        margin: 1rem auto;
+    }*/
+
+
+    #line-draw-wrapper .my-button-outline {
+        width: 100px;
+        text-align: center;
+        margin: 1rem auto;
+        border: 1px solid #ddd;
+    }
+
+#line-draw-wrapper {
+    text-align: center;
+}
+
+
+/* //----temp-------*/
+/*#customConfirm {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.confirm-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 200px;
+}
+
+    .confirm-box button {
+        padding: 8px 16px;
+        margin-top: 10px;
+    }*/
+
+/* //----temp-------*/
+
+
+#rightPanel {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: #ffffff;
+    border-left: 1px solid #ccc;
+    box-shadow: -3px 0 8px rgba(0,0,0,0.3);
+    transition: right 0.3s ease;
+    padding: 15px;
+}
+
+    #rightPanel.open {
+        right: 0;
+    }
+
+#toggleBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
