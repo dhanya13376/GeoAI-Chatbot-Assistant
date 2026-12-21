@@ -1,0 +1,27 @@
+:root {
+    --mit-light: #243E58;
+    --mit-primary: #243E58;
+    --mit-dark: #243E58;
+    --mit-hover: #354F69;
+    --mit-orange: #CC4D30;
+    --mit-white: #FFFFFF;
+    --mit-light-background: #EEF0F7;
+    --mit-text: #333333;
+    --mit-gradient: #243E58;
+}
+
+/* Legend button - no permanent highlight */
+
+#ID_Menu_Toggle_Nav #Legend_Div_Button:not(:hover),
+#ID_Menu_Toggle_Nav #Legend_Div_Button.legend-active:not(:hover) {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Highlight only when hovering */
+
+#ID_Menu_Toggle_Nav #Legend_Div_Button:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-radius: 8px;
+}

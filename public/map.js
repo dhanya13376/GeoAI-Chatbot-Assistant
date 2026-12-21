@@ -2,48 +2,298 @@
 console.log("map.js loaded successfully");
 
 let highlightHandles = [];
-
 let lastSearch = null;
 
 
-// GIS layer configuration
+// =====================================
+// GIS LAYER CONFIGURATION
+// =====================================
 
 const layerInfo = [
-
-    { id: 71, title: "Civic Amenities" },
-
-    { id: 80, title: "Parks and Recreation" },
-
-    { id: 84, title: "Religious Sites" },
-
-    { id: 85, title: "Roads and Streets" }
-
+    {
+        id: 71,
+        title: "Civic Amenities",
+        color: "#2563eb",
+        shape: "circle"
+    },
+    {
+        id: 80,
+        title: "Parks and Recreation",
+        color: "#16a34a",
+        shape: "square"
+    },
+    {
+        id: 84,
+        title: "Religious Sites",
+        color: "#9333ea",
+        shape: "triangle"
+    },
+    {
+        id: 85,
+        title: "Roads and Streets",
+        color: "#ea580c",
+        shape: "diamond"
+    }
 ];
 
 const allowedLayerIds = [71, 80, 84, 85];
 
 
-// Initialize ArcGIS map
+// =====================================
+// CREATE LAYER SYMBOLS
+// =====================================
+
+function createLayerSymbol(info, geometryType) {
+
+    if (geometryType === "polyline") {
+        return {
+            type: "simple-line",
+            color: info.color,
+            width: 3
+        };
+    }
+
+    if (geometryType === "polygon") {
+        return {
+            type: "simple-fill",
+            color: info.color,
+            outline: {
+                color: "white",
+                width: 1
+            }
+        };
+    }
+
+    return {
+        type: "simple-marker",
+        style: info.shape,
+        color: info.color,
+        size: 10,
+        outline: {
+            color: "white",
+            width: 1.5
+        }
+    };
+}
+
+
+// =====================================
+// CREATE PERMANENT LEGEND
+// =====================================
+
+function createLegend(view, layers) {
+
+    const legend = document.createElement("div");
+
+    legend.id = "permanentMapLegend";
+    legend.className = "permanent-map-legend";
+
+
+    // Legend heading
+
+    const heading = document.createElement("div");
+
+    heading.className = "map-legend-heading";
+
+
+    // Legend title
+
+    const title = document.createElement("span");
+
+    title.textContent = "Map Legend";
+
+
+    // CROSS BUTTON
+
+    const closeButton = document.createElement("button");
+
+    closeButton.id = "legendCloseButton";
+    closeButton.type = "button";
+    closeButton.className = "legend-close-button";
+    closeButton.textContent = "\u00D7";
+    closeButton.title = "Close map legend";
+
+    closeButton.setAttribute(
+        "aria-label",
+        "Close map legend"
+    );
+
+    heading.appendChild(title);
+    heading.appendChild(closeButton);
+
+    legend.appendChild(heading);
+
+
+    // Legend body
+
+    const body = document.createElement("div");
+
+    body.className = "map-legend-body";
+
+
+    // Always show all four layers
+
+    layerInfo.forEach(info => {
+
+        const row = document.createElement("div");
+
+        row.className = "map-legend-row";
+
+        const symbol = document.createElement("span");
+
+        const geometryType =
+            layers[info.id].geometryType;
+
+        let shape = info.shape;
+
+        if (geometryType === "polyline") {
+            shape = "line";
+        }
+
+        if (geometryType === "polygon") {
+            shape = "polygon";
+        }
+
+        symbol.className =
+            "map-legend-symbol legend-" + shape;
+
+        symbol.style.backgroundColor = info.color;
+
+        const label = document.createElement("span");
+
+        label.textContent = info.title;
+
+        row.appendChild(symbol);
+        row.appendChild(label);
+
+        body.appendChild(row);
+
+    });
+
+    legend.appendChild(body);
+
+
+    // Spatial analysis legend
+
+    const spatialLegend = document.createElement("div");
+
+    spatialLegend.className = "spatial-result-legend";
+    spatialLegend.hidden = true;
+
+    legend.appendChild(spatialLegend);
+
+
+    // Sidebar legend button
+
+    const sidebarButton = document.getElementById(
+        "Legend_Div_Button"
+    );
+
+
+    // Show or hide legend
+
+    function setVisibility(visible) {
+
+        legend.hidden = !visible;
+
+        if (sidebarButton) {
+
+            sidebarButton.classList.toggle(
+                "legend-active",
+                visible
+            );
+
+            sidebarButton.setAttribute(
+                "aria-pressed",
+                String(visible)
+            );
+
+            sidebarButton.title = visible
+                ? "Hide map legend"
+                : "Show map legend";
+
+        }
+
+    }
+
+
+    // Cross button closes legend
+
+    closeButton.addEventListener("click", function(event) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        setVisibility(false);
+
+        if (sidebarButton) {
+            sidebarButton.focus();
+        }
+
+    });
+
+
+    // Sidebar button toggles legend
+
+    if (sidebarButton) {
+
+        sidebarButton.addEventListener(
+            "click",
+            function(event) {
+
+                event.preventDefault();
+
+                setVisibility(legend.hidden);
+
+            }
+        );
+
+    }
+
+
+    // Expose legend controls
+
+    window.toggleLegend = function() {
+
+        setVisibility(legend.hidden);
+
+    };
+
+    window.setLegendVisibility = setVisibility;
+
+
+    // Add legend to map
+
+    view.ui.add(legend, "bottom-right");
+
+
+    // Initially visible
+
+    setVisibility(true);
+
+    return spatialLegend;
+
+}
+
+
+// =====================================
+// INITIALIZE ARCGIS MAP
+// =====================================
 
 const mapReady = new Promise((resolve, reject) => {
 
     require([
 
         "esri/Map",
-
         "esri/views/MapView",
-
         "esri/layers/FeatureLayer",
-
         "esri/Graphic",
-
         "esri/geometry/Point",
-
         "esri/geometry/Circle",
-
         "esri/geometry/Polyline"
 
     ], function(
+
         Map,
         MapView,
         FeatureLayer,
@@ -51,6 +301,7 @@ const mapReady = new Promise((resolve, reject) => {
         Point,
         Circle,
         Polyline
+
     ) {
 
         const serviceUrl =
@@ -61,24 +312,21 @@ const mapReady = new Promise((resolve, reject) => {
 
         // Create GIS layers
 
-        layerInfo.forEach(item => {
+        layerInfo.forEach(info => {
 
-            layers[item.id] = new FeatureLayer({
+            layers[info.id] = new FeatureLayer({
 
-                url: serviceUrl + "/" + item.id,
+                url: serviceUrl + "/" + info.id,
 
-                title: item.title,
+                title: info.title,
 
                 outFields: ["*"],
 
-                visible: item.id === 71,
+                visible: info.id === 71,
 
                 popupTemplate: {
-
                     title: "{TEXTSTRING}",
-
                     content: "Category: {LAYER}"
-
                 }
 
             });
@@ -126,37 +374,65 @@ const mapReady = new Promise((resolve, reject) => {
 
         view.when().then(async function() {
 
-            await layers[71].load();
+            await Promise.all(
+
+                layerInfo.map(async info => {
+
+                    const layer = layers[info.id];
+
+                    await layer.load();
+
+                    layer.renderer = {
+
+                        type: "simple",
+
+                        symbol: createLayerSymbol(
+                            info,
+                            layer.geometryType
+                        )
+
+                    };
+
+                })
+
+            );
+
+
+            // Create permanent legend
+
+            const spatialLegend = createLegend(
+                view,
+                layers
+            );
+
+
+            // Zoom to default layer
 
             if (layers[71].fullExtent) {
 
                 await view.goTo(
 
                     layers[71].fullExtent
-
                         .clone()
-
                         .expand(1.2)
 
                 );
 
             }
 
-            console.log("Hassan map is ready");
+            console.log("Map initialized successfully");
+
+            console.log("Legend and close button ready");
 
             resolve({
 
                 view,
-
                 layers,
-
                 Graphic,
-
                 Point,
-
                 Circle,
-
-                Polyline
+                Polyline,
+                spatialLegend
 
             });
 
@@ -171,17 +447,28 @@ mapReady.catch(error => {
 
     console.error("Map initialization failed:", error);
 
+    const status = document.getElementById("map-status");
+
+    if (status) {
+
+        status.hidden = false;
+
+        status.textContent =
+            "Map could not initialize. Check your internet connection and ArcGIS service.";
+
+    }
+
 });
 
 
-// Clear previous highlights
+// =====================================
+// CLEAR PREVIOUS HIGHLIGHTS
+// =====================================
 
 function clearHighlight() {
 
     highlightHandles.forEach(handle => {
-
         handle.remove();
-
     });
 
     highlightHandles = [];
@@ -189,9 +476,110 @@ function clearHighlight() {
 }
 
 
-// Clear graphics and popups
+// =====================================
+// UPDATE SPATIAL LEGEND
+// =====================================
 
-function clearVisuals(view) {
+async function updateSpatialLegend(options = {}) {
+
+    const { spatialLegend } = await mapReady;
+
+    spatialLegend.replaceChildren();
+
+    const items = [];
+
+    if (options.reference) {
+
+        items.push({
+            shape: "reference",
+            label: "Reference landmark"
+        });
+
+    }
+
+    if (options.matches) {
+
+        items.push({
+            shape: "match",
+            label: "Matching feature"
+        });
+
+    }
+
+    if (options.radius) {
+
+        items.push({
+            shape: "radius",
+            label: `Search radius (${options.radius} m)`
+        });
+
+    }
+
+    if (options.line) {
+
+        items.push({
+            shape: "distance",
+            label: "Straight-line connection"
+        });
+
+    }
+
+    if (options.highlight) {
+
+        items.push({
+            shape: "highlight",
+            label: "Selected feature"
+        });
+
+    }
+
+    if (!items.length) {
+
+        spatialLegend.hidden = true;
+
+        return;
+
+    }
+
+    const heading = document.createElement("div");
+
+    heading.className = "spatial-legend-heading";
+    heading.textContent = "Map Results";
+
+    spatialLegend.appendChild(heading);
+
+    items.forEach(item => {
+
+        const row = document.createElement("div");
+
+        row.className = "map-legend-row";
+
+        const symbol = document.createElement("span");
+
+        symbol.className =
+            "map-legend-symbol legend-" + item.shape;
+
+        const label = document.createElement("span");
+
+        label.textContent = item.label;
+
+        row.appendChild(symbol);
+        row.appendChild(label);
+
+        spatialLegend.appendChild(row);
+
+    });
+
+    spatialLegend.hidden = false;
+
+}
+
+
+// =====================================
+// CLEAR MAP GRAPHICS
+// =====================================
+
+async function clearVisuals(view) {
 
     clearHighlight();
 
@@ -199,10 +587,14 @@ function clearVisuals(view) {
 
     view.popup.close();
 
+    await updateSpatialLegend();
+
 }
 
 
-// Clear layer filters
+// =====================================
+// CLEAR LAYER FILTERS
+// =====================================
 
 function clearLayerFilters(layers) {
 
@@ -215,7 +607,9 @@ function clearLayerFilters(layers) {
 }
 
 
-// Display single layer with optional filter
+// =====================================
+// DISPLAY SINGLE LAYER
+// =====================================
 
 window.showLayer = async function(
     layerId,
@@ -241,12 +635,11 @@ window.showLayer = async function(
         throw new Error("Invalid map filter");
     }
 
-
     const selectedLayer = layers[layerId];
 
     await selectedLayer.load();
 
-    clearVisuals(view);
+    await clearVisuals(view);
 
     clearLayerFilters(layers);
 
@@ -262,42 +655,33 @@ window.showLayer = async function(
     });
 
 
-    // Apply filter
+    // Apply attribute filter
 
     if (filter !== null) {
 
         const safeFilter = filter.trim()
 
             .replace(/\bschools\b/gi, "school")
-
             .replace(/\bcolleges\b/gi, "college")
-
             .replace(/\bhospitals\b/gi, "hospital")
-
             .toUpperCase();
 
         selectedLayer.definitionExpression =
-
             `UPPER(TEXTSTRING) LIKE '%${safeFilter}%'`;
 
     }
 
 
-    // Show requested layer
+    // Display selected layer
 
     selectedLayer.visible = true;
-
-
-    // Zoom to layer
 
     if (selectedLayer.fullExtent) {
 
         await view.goTo(
 
             selectedLayer.fullExtent
-
                 .clone()
-
                 .expand(1.2)
 
         );
@@ -306,12 +690,12 @@ window.showLayer = async function(
 
     console.log("Displayed layer:", layerId);
 
-    console.log("Applied filter:", filter);
-
 };
 
 
-// Stage 3: Display multiple layers
+// =====================================
+// DISPLAY MULTIPLE LAYERS
+// =====================================
 
 window.showMultipleLayers = async function(ids) {
 
@@ -320,14 +704,12 @@ window.showMultipleLayers = async function(ids) {
     if (
         !Array.isArray(ids) ||
         !ids.length ||
-        ids.some(id =>
-            !allowedLayerIds.includes(id)
-        )
+        ids.some(id => !allowedLayerIds.includes(id))
     ) {
         throw new Error("Invalid map layers");
     }
 
-    clearVisuals(view);
+    await clearVisuals(view);
 
     clearLayerFilters(layers);
 
@@ -338,7 +720,6 @@ window.showMultipleLayers = async function(ids) {
         layer.visible = false;
 
     });
-
 
     let combinedExtent = null;
 
@@ -354,16 +735,13 @@ window.showMultipleLayers = async function(ids) {
 
             combinedExtent = combinedExtent
 
-                ? combinedExtent.union(
-                    layer.fullExtent
-                )
+                ? combinedExtent.union(layer.fullExtent)
 
                 : layer.fullExtent.clone();
 
         }
 
     }
-
 
     if (combinedExtent) {
 
@@ -376,7 +754,9 @@ window.showMultipleLayers = async function(ids) {
 };
 
 
-// Retrieve previous search context
+// =====================================
+// PREVIOUS SEARCH CONTEXT
+// =====================================
 
 window.getSearchContext = function() {
 
@@ -399,7 +779,9 @@ window.getSearchContext = function() {
 };
 
 
-// Search individual GIS layer
+// =====================================
+// SEARCH INDIVIDUAL GIS LAYER
+// =====================================
 
 async function searchSingleLayer(
     layerId,
@@ -426,11 +808,9 @@ async function searchSingleLayer(
 
     }
 
-
     const query = layer.createQuery();
 
     query.where =
-
         `UPPER(${nameField.name}) LIKE '%${searchName}%'`;
 
     query.outFields = ["*"];
@@ -440,18 +820,14 @@ async function searchSingleLayer(
     query.outSpatialReference = view.spatialReference;
 
     query.orderByFields = [
-
         layer.objectIdField + " ASC"
-
     ];
-
 
     const result = await layer.queryFeatures(query);
 
     if (result.exceededTransferLimit) {
         throw new Error("Too many matching landmarks.");
     }
-
 
     return result.features
 
@@ -464,15 +840,11 @@ async function searchSingleLayer(
             layerTitle: layer.title,
 
             name: String(
-
                 feature.attributes[nameField.name] ||
-
                 "Unnamed feature"
-
             ),
 
             objectId:
-
                 feature.attributes[layer.objectIdField],
 
             feature
@@ -482,7 +854,9 @@ async function searchSingleLayer(
 }
 
 
-// Highlight matching landmarks
+// =====================================
+// HIGHLIGHT MATCHING FEATURES
+// =====================================
 
 async function highlightMatches(matches) {
 
@@ -492,25 +866,21 @@ async function highlightMatches(matches) {
         throw new Error("No matching features.");
     }
 
-    clearVisuals(view);
+    await clearVisuals(view);
 
     clearLayerFilters(layers);
-
 
     const grouped = {};
 
     matches.forEach(item => {
 
         if (!grouped[item.layerId]) {
-
             grouped[item.layerId] = [];
-
         }
 
         grouped[item.layerId].push(item);
 
     });
-
 
     Object.values(layers).forEach(layer => {
 
@@ -518,31 +888,31 @@ async function highlightMatches(matches) {
 
     });
 
-
     for (const id of Object.keys(grouped)) {
 
         const layer = layers[id];
 
         layer.visible = true;
 
-        const layerView = await view.whenLayerView(
-            layer
-        );
+        const layerView =
+            await view.whenLayerView(layer);
 
         const objectIds = grouped[id].map(item =>
-
             item.objectId
-
         );
 
         highlightHandles.push(
-
             layerView.highlight(objectIds)
-
         );
 
     }
 
+    await updateSpatialLegend({
+        highlight: true
+    });
+
+
+    // Zoom to single feature
 
     if (matches.length === 1) {
 
@@ -576,14 +946,11 @@ async function highlightMatches(matches) {
 
         await view.goTo({
 
-            target: matches.map(item =>
-                item.feature
-            )
+            target: matches.map(item => item.feature)
 
         });
 
     }
-
 
     return {
 
@@ -606,7 +973,9 @@ async function highlightMatches(matches) {
 }
 
 
-// Apply selection mode
+// =====================================
+// APPLY SELECTION MODE
+// =====================================
 
 async function applySelectionMode(
     matches,
@@ -627,20 +996,17 @@ async function applySelectionMode(
 
     }
 
-
     if (selectionMode === "all") {
 
         return highlightMatches(matches);
 
     }
 
-
     if (selectionMode === "first") {
 
         return highlightMatches([matches[0]]);
 
     }
-
 
     if (selectionMode === "second") {
 
@@ -651,7 +1017,6 @@ async function applySelectionMode(
         return highlightMatches([matches[1]]);
 
     }
-
 
     if (matches.length > 1) {
 
@@ -675,22 +1040,19 @@ async function applySelectionMode(
 
     }
 
-
     return highlightMatches(matches);
 
 }
 
 
-// Search and zoom to landmarks
+// =====================================
+// SEARCH AND ZOOM TO LANDMARK
+// =====================================
 
 window.zoomToLandmark = async function(
-
     name,
-
     selectionMode = "single",
-
     layerId = null
-
 ) {
 
     const { view, layers } = await mapReady;
@@ -699,7 +1061,7 @@ window.zoomToLandmark = async function(
         typeof name !== "string" ||
         !name.trim() ||
         name.length > 150 ||
-        /[%_]/.test(name)
+        /[%_\u0000-\u001f]/.test(name)
     ) {
         throw new Error("Invalid landmark name");
     }
@@ -711,26 +1073,19 @@ window.zoomToLandmark = async function(
         throw new Error("Invalid search layer");
     }
 
-
-    clearVisuals(view);
+    await clearVisuals(view);
 
     clearLayerFilters(layers);
 
     lastSearch = null;
 
-
     const searchName = name.trim()
 
         .replace(/\bschools\b/gi, "school")
-
         .replace(/\bcolleges\b/gi, "college")
-
         .replace(/\bhospitals\b/gi, "hospital")
-
         .toUpperCase()
-
         .replace(/'/g, "''");
-
 
     const searchLayers =
 
@@ -740,15 +1095,12 @@ window.zoomToLandmark = async function(
 
             : [layerId];
 
-
     let matches = (
 
         await Promise.all(
 
             searchLayers.map(id =>
-
                 searchSingleLayer(id, searchName)
-
             )
 
         )
@@ -768,9 +1120,7 @@ window.zoomToLandmark = async function(
             await Promise.all(
 
                 searchLayers.map(id =>
-
                     searchSingleLayer(id, "AVK")
-
                 )
 
             )
@@ -778,7 +1128,6 @@ window.zoomToLandmark = async function(
         ).flat();
 
     }
-
 
     matches.sort((a, b) =>
 
@@ -788,41 +1137,37 @@ window.zoomToLandmark = async function(
 
     );
 
-
     if (matches.length) {
 
         lastSearch = {
-
             name,
-
             matches
-
         };
 
     }
 
-
     return applySelectionMode(
-
         matches,
-
         selectionMode
-
     );
 
 };
 
 
-// Select previous results
+// =====================================
+// SELECT PREVIOUS SEARCH RESULTS
+// =====================================
 
 window.selectPreviousResults = async function(
-
     selectionMode = "all"
-
 ) {
 
     if (!lastSearch?.matches.length) {
-        throw new Error("No previous search results.");
+
+        throw new Error(
+            "No previous search results."
+        );
+
     }
 
     return applySelectionMode(
@@ -836,52 +1181,40 @@ window.selectPreviousResults = async function(
 };
 
 
-// Stage 2 and 4: Display feature and spatial results
+// =====================================
+// DISPLAY SPATIAL RESULTS
+// =====================================
 
 window.displaySpatialResults = async function(
-
     features,
-
     reference = null,
-
     radius = null,
-
     drawLine = false,
-
     targetLayerId = null
-
 ) {
 
     const {
 
         view,
-
         layers,
-
         Graphic,
-
         Point,
-
         Circle,
-
         Polyline
 
     } = await mapReady;
 
-
-    clearVisuals(view);
+    await clearVisuals(view);
 
     clearLayerFilters(layers);
 
     lastSearch = null;
-
 
     const allFeatures = reference
 
         ? [reference, ...features]
 
         : features;
-
 
     const ids = [...new Set(
 
@@ -899,11 +1232,10 @@ window.displaySpatialResults = async function(
 
     }
 
+    if (ids.some(id => !allowedLayerIds.includes(id))) {
 
-    if (ids.some(id =>
-        !allowedLayerIds.includes(id)
-    )) {
         throw new Error("Invalid spatial result layer");
+
     }
 
 
@@ -914,7 +1246,6 @@ window.displaySpatialResults = async function(
         layer.visible = false;
 
     });
-
 
     for (const id of ids) {
 
@@ -938,9 +1269,7 @@ window.displaySpatialResults = async function(
                 await view.whenLayerView(layer);
 
             highlightHandles.push(
-
                 layerView.highlight(objectIds)
-
             );
 
         }
@@ -948,7 +1277,7 @@ window.displaySpatialResults = async function(
     }
 
 
-    // Convert feature coordinates to point
+    // Convert coordinates into a point
 
     function createPoint(feature) {
 
@@ -973,11 +1302,24 @@ window.displaySpatialResults = async function(
 
     }
 
-
     const graphics = [];
 
+    const legendOptions = {
 
-    // Draw search radius
+        reference: false,
+
+        matches: false,
+
+        radius: null,
+
+        line: false,
+
+        highlight: highlightHandles.length > 0
+
+    };
+
+
+    // Draw proximity circle
 
     if (
         reference &&
@@ -1023,6 +1365,8 @@ window.displaySpatialResults = async function(
 
             }));
 
+            legendOptions.radius = radius;
+
         }
 
     }
@@ -1050,9 +1394,11 @@ window.displaySpatialResults = async function(
 
                     type: "simple-marker",
 
+                    style: "circle",
+
                     color: "red",
 
-                    size: 13,
+                    size: 14,
 
                     outline: {
 
@@ -1074,18 +1420,28 @@ window.displaySpatialResults = async function(
 
             }));
 
+            legendOptions.reference = true;
+
         }
 
     }
 
 
-    // Draw matching features
+    // Draw matching features using layer symbols
 
     for (const feature of features) {
 
         const point = createPoint(feature);
 
         if (!point) continue;
+
+        const info = layerInfo.find(item =>
+
+            item.id === feature.layerId
+
+        );
+
+        if (!info) continue;
 
         graphics.push(new Graphic({
 
@@ -1111,15 +1467,17 @@ window.displaySpatialResults = async function(
 
                 type: "simple-marker",
 
-                color: "green",
+                style: info.shape,
 
-                size: 11,
+                color: info.color,
+
+                size: 15,
 
                 outline: {
 
-                    color: "white",
+                    color: "#00ffff",
 
-                    width: 2
+                    width: 3
 
                 }
 
@@ -1140,6 +1498,8 @@ window.displaySpatialResults = async function(
             }
 
         }));
+
+        legendOptions.matches = true;
 
     }
 
@@ -1186,19 +1546,27 @@ window.displaySpatialResults = async function(
 
             }));
 
+            legendOptions.line = true;
+
         }
 
     }
 
 
-    // Add graphics
+    // Add graphics to map
 
     view.graphics.addMany(graphics);
 
 
+    // Update spatial legend
+
+    await updateSpatialLegend(legendOptions);
+
+
     // Zoom to results
 
-    if (graphics.length === 1 &&
+    if (
+        graphics.length === 1 &&
         graphics[0].geometry.type === "point"
     ) {
 
@@ -1238,7 +1606,9 @@ window.displaySpatialResults = async function(
 
         if (extent) {
 
-            await view.goTo(extent.expand(1.2));
+            await view.goTo(
+                extent.expand(1.2)
+            );
 
         }
 
@@ -1247,13 +1617,15 @@ window.displaySpatialResults = async function(
 };
 
 
-// Clear map selection
+// =====================================
+// CLEAR MAP SELECTION
+// =====================================
 
 window.clearMapSelection = async function() {
 
     const { view } = await mapReady;
 
-    clearVisuals(view);
+    await clearVisuals(view);
 
     lastSearch = null;
 
@@ -1262,7 +1634,9 @@ window.clearMapSelection = async function() {
 };
 
 
-// Reset map
+// =====================================
+// RESET MAP
+// =====================================
 
 window.resetMap = async function() {
 
@@ -1270,6 +1644,6 @@ window.resetMap = async function() {
 
     lastSearch = null;
 
-    console.log("Hassan map reset");
+    console.log("Map reset successfully");
 
 };

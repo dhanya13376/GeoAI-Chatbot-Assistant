@@ -9,18 +9,38 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+
+    <!-- BOOTSTRAP CSS -->
+
     <link href="css/vendor/bootstrap.min.css"
           rel="stylesheet">
+
+
+    <!-- ARCGIS CSS -->
 
     <link rel="stylesheet"
           href="https://js.arcgis.com/4.27/esri/themes/light/main.css">
 
+
+    <!-- ORIGINAL APPLICATION CSS -->
+
     <link href="css/site2.css"
           rel="stylesheet">
 
-    <title>Hassan GeoAI Assistant</title>
-
     <link rel="stylesheet" href="style.css">
+
+
+    <!-- MAP LEGEND CSS -->
+
+    <link rel="stylesheet" href="legend.css">
+
+
+    <!-- MIT MANIPAL THEME -->
+
+    <link rel="stylesheet" href="theme.css">
+
+
+    <title>GeoAI Assistant</title>
 
 </head>
 
@@ -31,13 +51,12 @@
 
         <div class="resizable-x" id="mainMapWrapper">
 
-
-            <!-- MAIN MAP -->
-
             <div class="mapBlock" id="mapPanel">
 
 
-                <!-- SIDEBAR NAVIGATION -->
+                <!-- =================================
+                     LEFT SIDEBAR
+                     ================================= -->
 
                 <nav id="ID_Menu_Toggle_Nav"
                      class="sidebar close">
@@ -50,6 +69,7 @@
                             class="cb-hamburger toggle"
                             aria-label="Toggle menu"
                             aria-expanded="false">
+
                         </button>
 
                     </header>
@@ -67,9 +87,11 @@
                                 <li class="nav-link"
                                     id="Search_Zone_Div">
 
-                                    <a href="javascript:;" id="zone">
+                                    <a href="javascript:;"
+                                       id="zone">
 
-                                        <span class="cb-zone icon"></span>
+                                        <span class="cb-zone icon">
+                                        </span>
 
                                         <span class="text nav-text">
                                             GIS Layers
@@ -91,7 +113,8 @@
                                     <a href="javascript:;"
                                        id="Clear_Map_Div_Button">
 
-                                        <span class="cb-clear icon"></span>
+                                        <span class="cb-clear icon">
+                                        </span>
 
                                         <span class="text nav-text">
                                             Clear Map
@@ -110,10 +133,68 @@
                                     <a href="javascript:;"
                                        id="Refresh_Div_Button">
 
-                                        <span class="cb-refresh icon"></span>
+                                        <span class="cb-refresh icon">
+                                        </span>
 
                                         <span class="text nav-text">
                                             Refresh
+                                        </span>
+
+                                    </a>
+
+                                </li>
+
+
+                                <!-- LEGEND BUTTON -->
+
+                                <li class="nav-link"
+                                    id="Legend_Div">
+
+                                    <a href="#"
+                                       id="Legend_Div_Button"
+                                       title="Hide map legend"
+                                       aria-label="Toggle map legend"
+                                       aria-pressed="true">
+
+                                        <span class="legend-sidebar-icon icon">
+
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="26"
+                                                height="26"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.7"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true">
+
+                                                <circle
+                                                    cx="4"
+                                                    cy="5"
+                                                    r="2"/>
+
+                                                <rect
+                                                    x="2"
+                                                    y="10"
+                                                    width="4"
+                                                    height="4"/>
+
+                                                <path d="M4 17 L7 22 H1 Z"/>
+
+                                                <path d="M10 5 H22"/>
+
+                                                <path d="M10 12 H22"/>
+
+                                                <path d="M10 19 H22"/>
+
+                                            </svg>
+
+                                        </span>
+
+                                        <span class="text nav-text">
+                                            Legend
                                         </span>
 
                                     </a>
@@ -130,7 +211,9 @@
                 </nav>
 
 
-                <!-- MIT MANIPAL LOGO -->
+                <!-- =================================
+                     MIT MANIPAL LOGO
+                     ================================= -->
 
                 <div id="ID_site-logo" class="site-logo">
 
@@ -145,10 +228,14 @@
 
                         </span>
 
+
                         <div class="seperator"></div>
 
+
                         <div class="siteTitle">
-                            Hassan GeoAI Assistant
+
+                            GeoAI Assistant
+
                         </div>
 
                     </div>
@@ -156,7 +243,9 @@
                 </div>
 
 
-                <!-- GIS LAYER DROPDOWN -->
+                <!-- =================================
+                     GIS LAYER DROPDOWN
+                     ================================= -->
 
                 <div id="Zone_Combo_Div" class="arrow_box">
 
@@ -202,10 +291,13 @@
                 </div>
 
 
-                <!-- ARCGIS MAP -->
+                <!-- =================================
+                     ARCGIS MAP
+                     ================================= -->
 
                 <div id="viewDiv"
-                     aria-label="Hassan GIS map">
+                     aria-label="GIS map">
+
                 </div>
 
 
@@ -214,13 +306,15 @@
                 <div id="map-status"
                      role="status"
                      hidden>
-                </div>
 
+                </div>
 
             </div>
 
 
-            <!-- CHATBOT PANEL -->
+            <!-- =================================
+                 CHATBOT PANEL
+                 ================================= -->
 
             <div class="chat-container">
 
@@ -229,7 +323,7 @@
 
                 <div class="chat-header">
 
-                    Hassan GeoAI Assistant
+                    GeoAI Assistant
 
                 </div>
 
@@ -242,7 +336,7 @@
 
                     <p class="bot-message">
 
-                        Hello! Ask me a Hassan GIS question.
+                        Hello! Ask me a GIS question.
 
                     </p>
 
@@ -267,16 +361,16 @@
 
                 </div>
 
-
             </div>
-
 
         </div>
 
     </div>
 
 
-    <!-- JAVASCRIPT FILES -->
+    <!-- =================================
+         JAVASCRIPT FILES
+         ================================= -->
 
     <script src="https://js.arcgis.com/4.27/"></script>
 
@@ -285,7 +379,6 @@
     <script src="chatbot.js"></script>
 
     <script src="frontend.js"></script>
-
 
 </body>
 

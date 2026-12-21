@@ -1,0 +1,307 @@
+
+/* =====================================
+   PERMANENT MAP LEGEND
+   ===================================== */
+
+#permanentMapLegend {
+    width: 240px;
+    max-width: 65vw;
+    max-height: 45vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #333333;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    font-family: Arial, sans-serif;
+}
+
+
+/* Hide legend */
+
+#permanentMapLegend[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   LEGEND HEADER
+   ===================================== */
+
+#permanentMapLegend .map-legend-heading {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: #243E58;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 15px;
+}
+
+
+/* =====================================
+   CROSS BUTTON
+   ===================================== */
+
+#legendCloseButton {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center;
+    justify-content: center;
+    position: static;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    background: transparent;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 28px !important;
+    font-weight: normal;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+
+#legendCloseButton:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+#legendCloseButton:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   LEGEND BODY
+   ===================================== */
+
+#permanentMapLegend .map-legend-body {
+    padding: 14px 15px;
+}
+
+
+#permanentMapLegend .map-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 20px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #333333;
+}
+
+
+#permanentMapLegend .map-legend-row:last-child {
+    margin-bottom: 0;
+}
+
+
+#permanentMapLegend .map-legend-symbol {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================
+   DIFFERENT GIS LAYER SYMBOLS
+   ===================================== */
+
+
+/* Civic Amenities */
+
+#permanentMapLegend .legend-circle {
+    border-radius: 50%;
+}
+
+
+/* Parks and Recreation */
+
+#permanentMapLegend .legend-square {
+    border-radius: 0;
+}
+
+
+/* Religious Sites */
+
+#permanentMapLegend .legend-triangle {
+    clip-path: polygon(
+        50% 0%,
+        0% 100%,
+        100% 100%
+    );
+}
+
+
+/* Roads and Streets */
+
+#permanentMapLegend .legend-diamond {
+    clip-path: polygon(
+        50% 0%,
+        100% 50%,
+        50% 100%,
+        0% 50%
+    );
+}
+
+
+/* Polyline geometry */
+
+#permanentMapLegend .legend-line {
+    height: 3px;
+    border-radius: 0;
+}
+
+
+/* Polygon geometry */
+
+#permanentMapLegend .legend-polygon {
+    border: 1px solid #888888;
+    border-radius: 2px;
+}
+
+
+/* =====================================
+   SPATIAL ANALYSIS LEGEND
+   ===================================== */
+
+#permanentMapLegend .spatial-result-legend {
+    padding: 14px 15px;
+    border-top: 1px solid #dddddd;
+}
+
+
+#permanentMapLegend .spatial-result-legend[hidden] {
+    display: none !important;
+}
+
+
+#permanentMapLegend .spatial-legend-heading {
+    font-size: 13px;
+    font-weight: 600;
+    color: #243E58;
+    margin-bottom: 12px;
+}
+
+
+/* Reference landmark */
+
+#permanentMapLegend .legend-reference {
+    background-color: red;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px #aaaaaa;
+}
+
+
+/* Matching feature */
+
+#permanentMapLegend .legend-match {
+    background-color: transparent;
+    border: 3px solid #00ffff;
+    border-radius: 50%;
+}
+
+
+/* Search radius */
+
+#permanentMapLegend .legend-radius {
+    width: 17px;
+    height: 17px;
+    background: rgba(0, 120, 255, 0.15);
+    border: 2px solid #0078ff;
+    border-radius: 50%;
+}
+
+
+/* Distance line */
+
+#permanentMapLegend .legend-distance {
+    background-color: red;
+    height: 3px;
+}
+
+
+/* Selected feature */
+
+#permanentMapLegend .legend-highlight {
+    background: rgba(0, 255, 255, 0.25);
+    border: 3px solid #00b8d4;
+    border-radius: 50%;
+}
+
+
+/* =====================================
+   SIDEBAR LEGEND BUTTON
+   ===================================== */
+
+.legend-sidebar-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+
+.legend-sidebar-icon svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+
+#Legend_Div_Button.legend-active {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+}
+
+
+#Legend_Div_Button:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+}
+
+
+/* =====================================
+   RESPONSIVE LEGEND
+   ===================================== */
+
+@media (max-width: 768px) {
+
+    #permanentMapLegend {
+        width: 185px;
+        max-height: 35vh;
+    }
+
+    #permanentMapLegend .map-legend-heading {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    #permanentMapLegend .map-legend-body {
+        padding: 10px;
+    }
+
+    #permanentMapLegend .map-legend-row {
+        font-size: 11px;
+        gap: 8px;
+        margin-bottom: 9px;
+    }
+
+    #permanentMapLegend .spatial-result-legend {
+        padding: 10px;
+    }
+
+}

@@ -280,3 +280,472 @@ body {
     }
 
 }
+
+
+/* =====================================
+   PERMANENT GIS MAP LEGEND
+   ===================================== */
+
+.permanent-map-legend {
+
+    width: 240px;
+
+    max-width: 65vw;
+
+    max-height: 45vh;
+
+    overflow-y: auto;
+
+    background: white;
+
+    color: #333333;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+/* Legend heading */
+
+.map-legend-heading {
+
+    background-color: #243E58;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    padding: 12px 15px;
+
+}
+
+
+/* Legend body */
+
+.map-legend-body {
+
+    padding: 14px 15px;
+
+}
+
+
+/* Individual legend row */
+
+.map-legend-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 20px;
+
+    margin-bottom: 12px;
+
+    font-size: 13px;
+
+    color: #333333;
+
+}
+
+
+.map-legend-row:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* Common symbol properties */
+
+.map-legend-symbol {
+
+    display: inline-block;
+
+    width: 14px;
+
+    height: 14px;
+
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* Civic Amenities - Circle */
+
+.permanent-map-legend .legend-circle {
+
+    border-radius: 50%;
+
+}
+
+
+/* Parks - Square */
+
+.permanent-map-legend .legend-square {
+
+    border-radius: 0;
+
+}
+
+
+/* Religious Sites - Triangle */
+
+.permanent-map-legend .legend-triangle {
+
+    clip-path: polygon(
+
+        50% 0%,
+
+        0% 100%,
+
+        100% 100%
+
+    );
+
+}
+
+
+/* Roads and Streets - Diamond */
+
+.permanent-map-legend .legend-diamond {
+
+    clip-path: polygon(
+
+        50% 0%,
+
+        100% 50%,
+
+        50% 100%,
+
+        0% 50%
+
+    );
+
+}
+
+
+/* Polyline geometry */
+
+.permanent-map-legend .legend-line {
+
+    height: 3px;
+
+    border-radius: 0;
+
+}
+
+
+/* Polygon geometry */
+
+.permanent-map-legend .legend-polygon {
+
+    border: 1px solid #888888;
+
+    border-radius: 2px;
+
+}
+
+
+/* =====================================
+   SPATIAL ANALYSIS LEGEND
+   ===================================== */
+
+.spatial-result-legend {
+
+    padding: 14px 15px;
+
+    border-top: 1px solid #dddddd;
+
+}
+
+
+.spatial-result-legend[hidden] {
+
+    display: none !important;
+
+}
+
+
+.spatial-result-legend .spatial-legend-heading {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #243E58;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* Reference landmark */
+
+.permanent-map-legend .legend-reference {
+
+    background-color: red;
+
+    border-radius: 50%;
+
+    border: 2px solid white;
+
+    box-shadow: 0 0 0 1px #aaaaaa;
+
+}
+
+
+/* Matching feature */
+
+.permanent-map-legend .legend-match {
+
+    background-color: transparent;
+
+    border: 3px solid #00ffff;
+
+    border-radius: 50%;
+
+}
+
+
+/* Search radius */
+
+.permanent-map-legend .legend-radius {
+
+    background: rgba(0, 120, 255, 0.15);
+
+    border: 2px solid #0078ff;
+
+    border-radius: 50%;
+
+    width: 17px;
+
+    height: 17px;
+
+}
+
+
+/* Distance line */
+
+.permanent-map-legend .legend-distance {
+
+    background-color: red;
+
+    height: 3px;
+
+}
+
+
+/* Selected feature */
+
+.permanent-map-legend .legend-highlight {
+
+    background: rgba(0, 255, 255, 0.25);
+
+    border: 3px solid #00b8d4;
+
+    border-radius: 50%;
+
+}
+
+
+/* =====================================
+   RESPONSIVE LEGEND
+   ===================================== */
+
+@media (max-width: 768px) {
+
+    .permanent-map-legend {
+
+        width: 185px;
+
+        max-height: 35vh;
+
+    }
+
+
+    .map-legend-heading {
+
+        font-size: 13px;
+
+        padding: 10px;
+
+    }
+
+
+    .map-legend-body {
+
+        padding: 10px;
+
+    }
+
+
+    .map-legend-row {
+
+        font-size: 11px;
+
+        gap: 8px;
+
+        margin-bottom: 9px;
+
+    }
+
+
+    .spatial-result-legend {
+
+        padding: 10px;
+
+    }
+
+}
+
+
+/* =====================================
+   SIDEBAR LEGEND BUTTON
+   ===================================== */
+
+.legend-sidebar-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+}
+
+
+.legend-sidebar-icon svg {
+
+    width: 26px;
+
+    height: 26px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* Active legend button */
+
+#Legend_Div_Button.legend-active {
+
+    background-color: rgba(255, 255, 255, 0.12);
+
+    border-radius: 8px;
+
+}
+
+
+/* Sidebar hover effect */
+
+#Legend_Div_Button:hover {
+
+    background-color: rgba(255, 255, 255, 0.18);
+
+    border-radius: 8px;
+
+}
+
+
+/* =====================================
+   LEGEND HEADING
+   ===================================== */
+
+.map-legend-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+
+/* =====================================
+   LEGEND CROSS BUTTON
+   ===================================== */
+
+.legend-close-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 28px;
+
+    height: 28px;
+
+    padding: 0;
+
+    margin: 0;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 5px;
+
+    color: white;
+
+    font-size: 26px;
+
+    font-weight: normal;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+}
+
+
+/* Cross button hover effect */
+
+.legend-close-button:hover {
+
+    background-color: rgba(255, 255, 255, 0.2);
+
+}
+
+
+/* Keyboard focus */
+
+.legend-close-button:focus-visible {
+
+    outline: 2px solid white;
+
+    outline-offset: 2px;
+
+}
+
+
+/* =====================================
+   HIDE LEGEND
+   ===================================== */
+
+.permanent-map-legend[hidden] {
+
+    display: none !important;
+
+}
+
+
+
